@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Lingua - Language School</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: #2c3e50;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #3498db;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: #fff;
+            padding: 150px 5% 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #e74c3c;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Languages Section */
+        .languages {
+            padding: 80px 5%;
+            background: #f9f9f9;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .language-card {
+            background: #fff;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .language-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .language-card .flag {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .language-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .language-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .feature p {
+            color: #666;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 5%;
+            background: #f9f9f9;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: #fff;
+            padding: 2.5rem;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .price-card.featured {
+            background: #2c3e50;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-card .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .price-card.featured .price {
+            color: #fff;
+        }
+
+        .price-card .price span {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .price-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .price-card.featured ul li {
+            border-bottom-color: rgba(255,255,255,0.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 5%;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact input,
+        .contact select,
+        .contact textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .contact input:focus,
+        .contact select:focus,
+        .contact textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .contact textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact .btn {
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: #fff;
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #3498db;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .footer-info p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .price-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">Global<span>Lingua</span></a>
+        <ul class="nav-links">
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#features">Why Us</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Unlock the World Through Language</h1>
+        <p>Join thousands of students who have mastered new languages with our expert instructors and proven methodology.</p>
+        <a href="#contact" class="btn">Start Learning Today</a>
+    </section>
+
+    <!-- Languages Section -->
+    <section class="languages" id="languages">
+        <h2 class="section-title">Languages We Offer</h2>
+        <div class="languages-grid">
+            <div class="language-card">
+                <div class="flag">🇬🇧</div>
+                <h3>English</h3>
+                <p>Business & General</p>
+            </div>
+            <div class="language-card">
+                <div class="flag">🇪🇸</div>
+                <h3>Spanish</h3>
+                <p>Latin American & European</p>
+            </div>
+            <div class="language-card">
+                <div class="flag">🇫🇷</div>
+                <h3>French</h3>
+                <p>Parisian & Quebec</p>
+            </div>
+            <div class="language-card">
+                <div class="flag">🇩🇪</div>
+                <h3>German</h3>
+                <p>Standard & Austrian</p>
+            </div>
+            <div class="language-card">
+                <div class="flag">🇨🇳</div>
+                <h3>Mandarin</h3>
+                <p>Simplified & Traditional</p>
+            </div>
+            <div class="language-card">
+                <div class="flag">🇯🇵</div>
+                <h3>Japanese</h3>
+                <p>Business & Conversational</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Why Choose GlobalLingua?</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Native Instructors</h3>
+                <p>Learn from certified native speakers who bring authentic cultural insights to every lesson.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📚</div>
+                <h3>Flexible Schedule</h3>
+                <p>Choose from morning, afternoon, evening, or weekend classes that fit your lifestyle.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>Proven Methods</h3>
+                <p>Our immersive curriculum ensures rapid progress with practical, real-world applications.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">👥</div>
+                <h3>Small Classes</h3>
+                <p>Maximum 8 students per class ensures personalized attention and faster learning.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏆</div>
+                <h3>Certification</h3>
+                <p>Receive internationally recognized certificates upon course completion.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💻</div>
+                <h3>Online & In-Person</h3>
+                <p>Choose between our modern campus or interactive online sessions from anywhere.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Course Packages</h2>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Starter</h3>
+                <div class="price">$199<span>/month</span></div>
+                <ul>
+                    <li>2 classes per week</li>
+                    <li>Group sessions (8 max)</li>
+                    <li>Online materials access</li>
+                    <li>Email support</li>
+                </ul>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="price-card featured">
+                <h3>Intensive</h3>
+                <div class="price">$399<span>/month</span></div>
+                <ul>
+                    <li>5 classes per week</li>
+                    <li>Group + 2 private sessions</li>
+                    <li>Full resource library</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="#contact" class="btn">Most Popular</a>
+            </div>
+            <div class="price-card">
+                <h3>Private</h3>
+                <div class="price">$699<span>/month</span></div>
+                <ul>
+                    <li>Unlimited private sessions</li>
+                    <li>Customized curriculum</li>
+                    <li>Dedicated instructor</li>
+                    <li>24/7 support</li>
+                </ul>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Start Your Journey</h2>
+        <div class="contact-container">
+            <form action="#" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <input type="tel" name="phone" placeholder="Phone Number">
+                <select name="language" required>
+                    <option value="">Select a Language</option>
+                    <option value="english">English</option>
+                    <option value="spanish">Spanish</option>
+                    <option value="french">French</option>
+                    <option value="german">German</option>
+                    <option value="mandarin">Mandarin</option>
+                    <option value="japanese">Japanese</option>
+                </select>
+                <select name="level" required>
+                    <option value="">Your Current Level</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="elementary">Elementary</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+                <textarea name="message" placeholder="Tell us about your learning goals..."></textarea>
+                <button type="submit" class="btn">Request Free Consultation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <a href="#" class="logo">Global<span>Lingua</span></a>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+                <a href="#">💼</a>
+            </div>
+            <div class="footer-info">
+                <p>📍 123 Language Lane, Education City</p>
+                <p>📞 (555) 123-4567</p>
+                <p>✉️ hello@globallingua.com</p>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.6;">&copy; 2026 GlobalLingua. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
